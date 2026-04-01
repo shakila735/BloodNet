@@ -1,0 +1,331 @@
+/**
+ * Authentication Pages Styles
+ * BloodNet - Role-Based Blood Donor Finder System
+ */
+
+/* Auth Container */
+.auth-container {
+    min-height: 100vh;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 2rem;
+}
+
+/* Auth Card */
+.auth-card {
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(10px);
+    border: none;
+    border-radius: 1rem;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+    overflow: hidden;
+    transition: transform 0.3s ease;
+}
+
+.auth-card:hover {
+    transform: translateY(-5px);
+}
+
+.auth-card .card-body {
+    padding: 3rem;
+}
+
+/* Brand Logo */
+.auth-logo {
+    font-size: 3rem;
+    color: #dc3545;
+    margin-bottom: 1rem;
+    animation: bloodDrop 2s ease-in-out infinite;
+}
+
+.auth-title {
+    color: #333;
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+}
+
+.auth-subtitle {
+    color: #6c757d;
+    margin-bottom: 2rem;
+}
+
+/* Form Styles */
+.auth-form .form-control {
+    border-radius: 0.5rem;
+    border: 2px solid #e9ecef;
+    padding: 0.75rem 1rem;
+    font-size: 1rem;
+    transition: all 0.3s ease;
+}
+
+.auth-form .form-control:focus {
+    border-color: #dc3545;
+    box-shadow: 0 0 0 0.2rem rgba(220, 53, 69, 0.25);
+    transform: translateY(-2px);
+}
+
+.auth-form .form-select {
+    border-radius: 0.5rem;
+    border: 2px solid #e9ecef;
+    padding: 0.75rem 1rem;
+    font-size: 1rem;
+    transition: all 0.3s ease;
+}
+
+.auth-form .form-select:focus {
+    border-color: #dc3545;
+    box-shadow: 0 0 0 0.2rem rgba(220, 53, 69, 0.25);
+}
+
+.auth-form .form-label {
+    font-weight: 600;
+    color: #495057;
+    margin-bottom: 0.5rem;
+}
+
+.auth-form .form-text {
+    font-size: 0.875rem;
+    color: #6c757d;
+}
+
+/* Button Styles */
+.auth-btn {
+    border-radius: 0.5rem;
+    padding: 0.75rem 2rem;
+    font-weight: 600;
+    font-size: 1rem;
+    transition: all 0.3s ease;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.auth-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 20px rgba(220, 53, 69, 0.3);
+}
+
+.auth-btn:active {
+    transform: translateY(0);
+}
+
+/* Input Group */
+.input-group .btn {
+    border-radius: 0 0.5rem 0.5rem 0;
+}
+
+.input-group .form-control {
+    border-radius: 0.5rem 0 0 0.5rem;
+}
+
+/* Alert Styles */
+.auth-alert {
+    border-radius: 0.5rem;
+    border: none;
+    margin-bottom: 1.5rem;
+    animation: slideInDown 0.5s ease;
+}
+
+@keyframes slideInDown {
+    from {
+        transform: translateY(-20px);
+        opacity: 0;
+    }
+    to {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+
+/* Links */
+.auth-link {
+    color: #dc3545;
+    text-decoration: none;
+    font-weight: 500;
+    transition: color 0.3s ease;
+}
+
+.auth-link:hover {
+    color: #c82333;
+    text-decoration: underline;
+}
+
+.auth-link-muted {
+    color: #6c757d;
+    text-decoration: none;
+    transition: color 0.3s ease;
+}
+
+.auth-link-muted:hover {
+    color: #dc3545;
+    text-decoration: none;
+}
+
+/* Demo Account */
+.demo-account {
+    background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+    border-radius: 0.5rem;
+    padding: 1rem;
+    margin-top: 2rem;
+    border: 1px solid #dee2e6;
+}
+
+.demo-account h6 {
+    color: #495057;
+    font-weight: 600;
+    margin-bottom: 0.5rem;
+}
+
+.demo-account small {
+    color: #6c757d;
+    font-family: 'Courier New', monospace;
+}
+
+/* Form Validation */
+.auth-form .is-invalid {
+    border-color: #dc3545;
+    background-image: none;
+}
+
+.auth-form .is-valid {
+    border-color: #28a745;
+    background-image: none;
+}
+
+.auth-form .invalid-feedback {
+    font-size: 0.875rem;
+    margin-top: 0.25rem;
+    display: block;
+}
+
+/* Password Strength Indicator */
+.password-strength {
+    height: 5px;
+    border-radius: 3px;
+    margin-top: 0.5rem;
+    transition: all 0.3s ease;
+}
+
+.password-strength-weak {
+    background-color: #dc3545;
+    width: 33%;
+}
+
+.password-strength-medium {
+    background-color: #ffc107;
+    width: 66%;
+}
+
+.password-strength-strong {
+    background-color: #28a745;
+    width: 100%;
+}
+
+/* Loading State */
+.auth-loading {
+    position: relative;
+    pointer-events: none;
+}
+
+.auth-loading::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 20px;
+    height: 20px;
+    margin: -10px 0 0 -10px;
+    border: 2px solid #ffffff;
+    border-radius: 50%;
+    border-top-color: transparent;
+    animation: spinner 0.8s linear infinite;
+}
+
+@keyframes spinner {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+/* Responsive Design */
+@media (max-width: 576px) {
+    .auth-card .card-body {
+        padding: 2rem 1.5rem;
+    }
+    
+    .auth-logo {
+        font-size: 2.5rem;
+    }
+    
+    .auth-title {
+        font-size: 1.5rem;
+    }
+    
+    .auth-btn {
+        padding: 0.75rem 1.5rem;
+        font-size: 0.9rem;
+    }
+}
+
+@media (max-width: 400px) {
+    .auth-container {
+        padding: 1rem;
+    }
+    
+    .auth-card .card-body {
+        padding: 1.5rem 1rem;
+    }
+}
+
+/* Dark Mode Support */
+@media (prefers-color-scheme: dark) {
+    .auth-card {
+        background: rgba(33, 37, 41, 0.95);
+        color: #fff;
+    }
+    
+    .auth-title {
+        color: #fff;
+    }
+    
+    .auth-form .form-control,
+    .auth-form .form-select {
+        background-color: #495057;
+        border-color: #6c757d;
+        color: #fff;
+    }
+    
+    .auth-form .form-control::placeholder {
+        color: #adb5bd;
+    }
+    
+    .demo-account {
+        background: linear-gradient(135deg, #495057 0%, #343a40 100%);
+        border-color: #6c757d;
+    }
+}
+
+/* Accessibility */
+.auth-form .form-control:focus,
+.auth-form .form-select:focus {
+    outline: 2px solid #dc3545;
+    outline-offset: 2px;
+}
+
+.auth-btn:focus {
+    outline: 2px solid #dc3545;
+    outline-offset: 2px;
+}
+
+/* Print Styles */
+@media print {
+    .auth-container {
+        background: white;
+    }
+    
+    .auth-card {
+        box-shadow: none;
+        border: 1px solid #dee2e6;
+    }
+}
